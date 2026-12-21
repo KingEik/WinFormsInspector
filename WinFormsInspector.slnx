@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Projektmappenelemente/">
+    <File Path="README.md" />
+  </Folder>
   <Project Path="WinFormsInspector/WinFormsInspector.csproj" />
   <Project Path="WinFormsInspectorTestApp/WinFormsInspectorTestApp.csproj" Id="46caebfa-5679-4d87-8783-9a97fe25f166" />
 </Solution>

@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\WinFormsInspector\WinFormsInspector.csproj" />
+    <ProjectReference Include="..\WinFormsInspector\WinFormsInspector.csproj" Condition="'$(Configuration)' == 'Debug'" />
   </ItemGroup>
 
 </Project>

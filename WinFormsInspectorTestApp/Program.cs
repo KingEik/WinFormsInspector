@@ -1,4 +1,8 @@
+
+#if DEBUG
 using King_Eik.WinFormsInspector;
+#endif
+
 using System;
 using System.Windows.Forms;
 
@@ -16,7 +20,9 @@ internal static class Program
         // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
 
+#if DEBUG
         UiInspector.Attach();
+#endif
 
         Application.Run(new MainForm());
     }
