@@ -3,16 +3,46 @@
   <PropertyGroup>
     <TargetFrameworks>net10.0-windows;net8.0-windows</TargetFrameworks>
     <Nullable>enable</Nullable>
-	<UseWindowsForms>true</UseWindowsForms>
+    <UseWindowsForms>true</UseWindowsForms>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-	<RootNamespace>King_Eik.$(AssemblyName)</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>King_Eik.$(AssemblyName)</RootNamespace>
+    
     <PackageId>King_Eik.$(AssemblyName)</PackageId>
     <Authors>King_Eik</Authors>
+    <Copyright>Copyright (c) 2026 King_Eik</Copyright>
+
+    <Title>WinFormsInspector</Title>
+    <Description>A simple debugging aid for WinForms applications.</Description>
+    <PackageTags>debug; debugging; ui</PackageTags>
+      
     <RepositoryUrl>https://github.com/KingEik/WinFormsInspector</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    
     <IncludeSymbols>True</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    
+    <AssemblyVersion>1.0.0</AssemblyVersion>
+    <FileVersion>1.0.0</FileVersion>
+    <PackageIcon>icon.png</PackageIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\images\icon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\images\overlay-screenshot.webp">
+      <Pack>True</Pack>
+      <PackagePath>\images\overlay-screenshot.webp</PackagePath>
+    </None>
+  </ItemGroup>
 
 </Project>
