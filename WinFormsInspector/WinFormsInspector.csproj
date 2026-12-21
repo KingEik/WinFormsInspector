@@ -39,10 +39,6 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Include="..\images\overlay-screenshot.webp">
-      <Pack>True</Pack>
-      <PackagePath>\images\overlay-screenshot.webp</PackagePath>
-    </None>
   </ItemGroup>
 
 </Project>
