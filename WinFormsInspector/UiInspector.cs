@@ -1,8 +1,8 @@
 ﻿using System.Windows.Forms;
 
-namespace WinFormsInspector;
+namespace King_Eik.WinFormsInspector;
 
-public static class WinFormsInspector
+public static class UiInspector
 {
     private static readonly BoundingBoxOverlay overlayForm = new();
     private static readonly InspectorResultForm resultForm = new();
@@ -33,15 +33,37 @@ public static class WinFormsInspector
 
     private static void InspectorEventHandler(GlobalMessageFilter.InspectorEvent inspectorEvent)
     {
-        if (inspectorEvent.EndSelection)
+        if (inspectorEvent.EndSelection && !inspectorEvent.DoSelection)
         {
             overlayForm.Hide();
             return;
         }
 
-        // TODO:
-        // Implement ControlWalker
-        // Obtain BoundingBoxes and/or InspectionResult from ControlWalker
-        // Update Forms
+        InspectionResult? result = ControlWalker.GetInspectionResult(inspectorEvent.HWnd, inspectorEvent.Position);
+
+        if (result == null)
+        {
+            overlayForm.Hide();
+            return;
+        }
+
+        if (inspectorEvent.DoSelection)
+        {
+            resultForm.SetInspectionResult(result);
+            overlayForm.Hide();
+            return;
+        }
+
+        overlayForm.Show();
+        overlayForm.SetBoundingBoxes(
+            result.OriginalAncestors[0].RectangleToScreen(result.OriginalAncestors[0].ClientRectangle),
+            [
+                new BoundingBoxOverlay.BoundingBox
+                {
+                    Bounds = result.OriginalSelection.RectangleToScreen(result.OriginalSelection.ClientRectangle),
+                    Label = result.OriginalSelection.Name,
+                }
+            ]
+        );
     }
 }

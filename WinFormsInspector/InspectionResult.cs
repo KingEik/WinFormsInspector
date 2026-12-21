@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows.Forms;
 
-namespace WinFormsInspector;
+namespace King_Eik.WinFormsInspector;
 
 internal sealed class InspectionResult
 {

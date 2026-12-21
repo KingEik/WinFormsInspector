@@ -2,7 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace WinFormsInspector;
+namespace King_Eik.WinFormsInspector;
 
 internal sealed class GlobalMessageFilter : IMessageFilter
 {
@@ -29,6 +29,7 @@ internal sealed class GlobalMessageFilter : IMessageFilter
         const int WM_KEYUP = 0x0101;
         const int WM_MOUSEMOVE = 0x0200;
         const int WM_LBUTTONDOWN = 0x0201;
+        const int WM_MOUSELEAVE = 0x02A3;
 
         switch (m.Msg)
         {
@@ -73,6 +74,22 @@ internal sealed class GlobalMessageFilter : IMessageFilter
 
                 // filter this message out
                 return true;
+
+            case WM_MOUSELEAVE:
+                if (!this.isSelectionActive) break;
+
+                // no state change just hide the overlay if we leave
+                this.handler(
+                    new InspectorEvent
+                    {
+                        HWnd = m.HWnd,
+                        Position = null,
+                        DoSelection = false,
+                        EndSelection = true,
+                    }
+                );
+
+                break;
         }
 
         // don't consume the message

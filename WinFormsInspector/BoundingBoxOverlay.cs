@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace WinFormsInspector;
+namespace King_Eik.WinFormsInspector;
 
 internal sealed partial class BoundingBoxOverlay : Form
 {
@@ -16,9 +16,9 @@ internal sealed partial class BoundingBoxOverlay : Form
     {
         public required Rectangle Bounds { get; init; }
         public required string Label { get; init; }
-        public required Color Color { get; init; } = Color.Red;
-        public required Color TextForeground { get; init; } = Color.Black;
-        public required Color TextBackground { get; init; } = Color.White;
+        public Color Color { get; init; } = Color.Red;
+        public Color TextForeground { get; init; } = Color.Black;
+        public Color TextBackground { get; init; } = Color.White;
     }
 
     private IReadOnlyList<BoundingBox> boxes = [];
@@ -55,6 +55,7 @@ internal sealed partial class BoundingBoxOverlay : Form
     /// </summary>
     public void SetBoundingBoxes(Rectangle bounds, IEnumerable<BoundingBox> boxes)
     {
+        bounds.Inflate(2, 2);
         this.Bounds = bounds;
         this.boxes = [.. boxes];
         this.Invalidate();
@@ -86,7 +87,7 @@ internal sealed partial class BoundingBoxOverlay : Form
 
                 RectangleF labelBounds = new(
                     bounds.Left,
-                    bounds.Top - textSize.Height - 4,
+                    bounds.Top,
                     textSize.Width + 6,
                     textSize.Height + 4);
 
@@ -98,7 +99,8 @@ internal sealed partial class BoundingBoxOverlay : Form
                     this.Font,
                     textBrush,
                     bounds.Left + 3,
-                    bounds.Top - textSize.Height - 2);
+                    bounds.Top + 2
+                );
             }
         }
     }

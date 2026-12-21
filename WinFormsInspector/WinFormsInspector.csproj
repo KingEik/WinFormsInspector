@@ -5,12 +5,14 @@
     <Nullable>enable</Nullable>
 	<UseWindowsForms>true</UseWindowsForms>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	<RootNamespace>King_Eik.$(AssemblyName)</RootNamespace>
     <PackageId>King_Eik.$(AssemblyName)</PackageId>
     <Authors>King_Eik</Authors>
     <RepositoryUrl>https://github.com/KingEik/WinFormsInspector</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <IncludeSymbols>True</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
 </Project>

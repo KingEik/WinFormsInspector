@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Windows.Forms;
 
-namespace WinFormsInspector;
+namespace King_Eik.WinFormsInspector;
 
 internal sealed partial class InspectorResultForm : Form
 {
@@ -36,7 +36,7 @@ internal sealed partial class InspectorResultForm : Form
         {
             this.inspectionResult.Selection = this.inspectionResult.OriginalAncestors[this.inspectionResult.OriginalAncestors.Count - 1];
 
-            this.cb_resultTree.Items.AddRange(GetAncestorsAsStrings(this.inspectionResult.OriginalAncestors));
+            this.cb_resultTree.Items.AddRange([.. GetAncestorsAsStrings(this.inspectionResult.OriginalAncestors)]);
             this.cb_resultTree.SelectedIndex = this.inspectionResult.OriginalAncestors.Count - 1;
         }
 
