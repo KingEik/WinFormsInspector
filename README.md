@@ -4,7 +4,7 @@
 
 This is a simple debugging aid for WinForms applications.
 
-![Overlay example](images/overlay-screenshot.webp)
+![Overlay example](images/overlay-screenshot.webp)\
 *The overlay that is drawn when selecting controls.*
 
 You can use this by pressing `Ctrl + Shift + Alt + F12` while the application is running to enter selection mode.
