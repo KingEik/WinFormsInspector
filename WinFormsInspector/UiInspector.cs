@@ -17,6 +17,8 @@ public static class UiInspector
     {
         Application.AddMessageFilter(messageFilter);
         resultForm.Show();
+        overlayForm.Show();
+        overlayForm.Reset();
     }
 
     /// <summary>
@@ -26,8 +28,9 @@ public static class UiInspector
     {
         Application.RemoveMessageFilter(messageFilter);
         messageFilter.Reset();
-        resultForm.Reset();
+        overlayForm.Reset();
         overlayForm.Hide();
+        resultForm.Reset();
         resultForm.Hide();
     }
 
@@ -35,7 +38,7 @@ public static class UiInspector
     {
         if (inspectorEvent.EndSelection && !inspectorEvent.DoSelection)
         {
-            overlayForm.Hide();
+            overlayForm.Reset();
             return;
         }
 
@@ -43,18 +46,17 @@ public static class UiInspector
 
         if (result == null)
         {
-            overlayForm.Hide();
+            overlayForm.Reset();
             return;
         }
 
         if (inspectorEvent.DoSelection)
         {
             resultForm.SetInspectionResult(result);
-            overlayForm.Hide();
+            overlayForm.Reset();
             return;
         }
 
-        overlayForm.Show();
         overlayForm.SetBoundingBoxes(
             result.OriginalAncestors[0].RectangleToScreen(result.OriginalAncestors[0].ClientRectangle),
             [

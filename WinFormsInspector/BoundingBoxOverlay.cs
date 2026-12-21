@@ -61,6 +61,11 @@ internal sealed partial class BoundingBoxOverlay : Form
         this.Invalidate();
     }
 
+    public void Reset()
+    {
+        this.SetBoundingBoxes(Rectangle.Empty, []);
+    }
+
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);

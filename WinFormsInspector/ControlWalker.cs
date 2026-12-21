@@ -26,11 +26,9 @@ internal static partial class ControlWalker
 
         if (control != null)
         {
-            Control outermostControl = GetOutermostControl(control);
-
             screenPosition ??= Cursor.Position;
 
-            Control target = GetDeepestTargetedControl(outermostControl, screenPosition.Value);
+            Control target = GetDeepestTargetedControl(control, screenPosition.Value);
 
             return new InspectionResult
             {
@@ -45,7 +43,6 @@ internal static partial class ControlWalker
 
     private static Control GetDeepestTargetedControl(Control parent, Point screenPosition)
     {
-        // TODO: Check if this is correct or if more position translation is required
         Control? child = parent.GetChildAtPoint(parent.PointToClient(screenPosition), GetChildAtPointSkip.None);
         while (child != null)
         {
@@ -53,14 +50,6 @@ internal static partial class ControlWalker
             child = parent.GetChildAtPoint(parent.PointToClient(screenPosition), GetChildAtPointSkip.None);
         }
         return parent;
-    }
-
-    private static Control GetOutermostControl(Control child)
-    {
-        while (child.Parent != null)
-            child = child.Parent;
-
-        return child;
     }
 
     private static List<Control> GetAncestorList(Control target)
