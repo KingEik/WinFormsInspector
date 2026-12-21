@@ -42,6 +42,6 @@ You can detach the inspector at any time.
 UiInspector.Detach();
 ```
 
-You can also just close your application the inspector get's closed automatically.
+You can also just close your application the inspector gets closed automatically.
 
 Pressing `Ctrl + Shift + Alt + F12` again aborts the selection.
