@@ -1,7 +1,12 @@
-﻿using System.Windows.Forms;
+﻿using King_Eik.WinFormsInspector.Forms;
+using King_Eik.WinFormsInspector.MessageFilter;
+using System.Windows.Forms;
 
 namespace King_Eik.WinFormsInspector;
 
+/// <summary>
+/// Main entry point for the WinFormsInspector.
+/// </summary>
 public static class UiInspector
 {
     private static readonly BoundingBoxOverlay overlayForm = new();
@@ -34,9 +39,9 @@ public static class UiInspector
         resultForm.Hide();
     }
 
-    private static void InspectorEventHandler(GlobalMessageFilter.InspectorEvent inspectorEvent)
+    private static void InspectorEventHandler(InspectorEvent inspectorEvent)
     {
-        if (inspectorEvent.EndSelection && !inspectorEvent.DoSelection)
+        if (inspectorEvent.OperationType == OperationType.Hide)
         {
             overlayForm.Reset();
             return;
@@ -50,9 +55,9 @@ public static class UiInspector
             return;
         }
 
-        if (inspectorEvent.DoSelection)
+        if (inspectorEvent.EndSelection)
         {
-            resultForm.SetInspectionResult(result);
+            resultForm.SetInspectionResult(result, inspectorEvent.OperationType);
             overlayForm.Reset();
             return;
         }

@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace King_Eik.WinFormsInspector;
+namespace King_Eik.WinFormsInspector.Forms;
 
 internal sealed partial class BoundingBoxOverlay : Form
 {
@@ -12,7 +12,7 @@ internal sealed partial class BoundingBoxOverlay : Form
     /// Coordinates have to be relative to the screen.<br/>
     /// <see cref="Color.Magenta"/> means Transparent.
     /// </summary>
-    public sealed record BoundingBox
+    internal sealed record BoundingBox
     {
         public required Rectangle Bounds { get; init; }
         public required string Label { get; init; }

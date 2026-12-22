@@ -2,7 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace King_Eik.WinFormsInspector;
+namespace King_Eik.WinFormsInspector.MessageFilter;
 
 internal sealed class GlobalMessageFilter : IMessageFilter
 {
@@ -43,8 +43,7 @@ internal sealed class GlobalMessageFilter : IMessageFilter
                 this.FireEvent(
                     hWnd: m.HWnd,
                     position: null,
-                    doSelection: false,
-                    toggleSelection: true
+                    operationType: OperationType.Toggle
                 );
 
                 // filter this message out
@@ -56,8 +55,7 @@ internal sealed class GlobalMessageFilter : IMessageFilter
                 this.FireEvent(
                     hWnd: m.HWnd,
                     position: GetPosition(m.LParam),
-                    doSelection: false,
-                    toggleSelection: false
+                    operationType: OperationType.Update
                 );
 
                 break;
@@ -68,8 +66,9 @@ internal sealed class GlobalMessageFilter : IMessageFilter
                 this.FireEvent(
                     hWnd: m.HWnd,
                     position: GetPosition(m.LParam),
-                    doSelection: true,
-                    toggleSelection: true
+                    operationType: (Control.ModifierKeys & Keys.Control) == Keys.Control
+                        ? OperationType.Break
+                        : OperationType.Select
                 );
 
                 // filter this message out
@@ -79,14 +78,10 @@ internal sealed class GlobalMessageFilter : IMessageFilter
                 if (!this.isSelectionActive) break;
 
                 // no state change just hide the overlay if we leave
-                this.handler(
-                    new InspectorEvent
-                    {
-                        HWnd = m.HWnd,
-                        Position = null,
-                        DoSelection = false,
-                        EndSelection = true,
-                    }
+                this.FireEvent(
+                    hWnd: m.HWnd,
+                    position: null,
+                    operationType: OperationType.Hide
                 );
 
                 break;
@@ -105,43 +100,21 @@ internal sealed class GlobalMessageFilter : IMessageFilter
         return new(x, y);
     }
 
-    private void FireEvent(IntPtr hWnd, Point? position, bool doSelection, bool toggleSelection)
+    private void FireEvent(IntPtr hWnd, Point? position, OperationType operationType)
     {
         InspectorEvent inspectorEvent = new()
         {
             HWnd = hWnd,
             Position = position,
-            DoSelection = doSelection,
-            EndSelection = this.isSelectionActive && toggleSelection
+            OperationType = operationType
         };
 
-        if (toggleSelection)
+        if (operationType == OperationType.Toggle)
             this.isSelectionActive = !this.isSelectionActive;
 
+        if (inspectorEvent.EndSelection)
+            this.isSelectionActive = false;
+
         this.handler(inspectorEvent);
-    }
-
-    public sealed record InspectorEvent
-    {
-        /// <summary>
-        /// The window handle for the targeted control.
-        /// </summary>
-        public required IntPtr HWnd { get; init; }
-
-        /// <summary>
-        /// The position if the original message contained it.<br/>
-        /// Position is always relative to the client-area (the window).
-        /// </summary>
-        public required Point? Position { get; init; }
-
-        /// <summary>
-        /// Flag if anything was selected.
-        /// </summary>
-        public required bool DoSelection { get; init; }
-
-        /// <summary>
-        /// Flag for ending the selection.
-        /// </summary>
-        public required bool EndSelection { get; init; }
     }
 }

@@ -120,6 +120,7 @@
   <data name="lbl_tutorial.Text" xml:space="preserve">
     <value>Use Ctrl+Alt+Shift+F12 to enter selection mode.
 In selection mode bounding boxes will be drawn around the innermost hovered control.
-Clicking will select the control. The same shortcut again will leave selection mode.</value>
+Clicking will select the control. The same shortcut again will leave selection mode.
+Ctrl+Click will jump to the debugger as will the button below.</value>
   </data>
 </root>

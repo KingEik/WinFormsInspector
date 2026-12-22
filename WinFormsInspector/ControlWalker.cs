@@ -9,7 +9,7 @@ namespace King_Eik.WinFormsInspector;
 
 internal static partial class ControlWalker
 {
-    public static InspectionResult? GetInspectionResult(IntPtr hWnd, Point? clientPosition)
+    internal static InspectionResult? GetInspectionResult(IntPtr hWnd, Point? clientPosition)
     {
         Control? control = Control.FromHandle(hWnd);
         Point? screenPosition = null;

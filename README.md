@@ -9,7 +9,8 @@ This is a simple debugging aid for WinForms applications.
 
 You can use this by pressing `Ctrl + Shift + Alt + F12` while the application is running to enter selection mode.
 Clicking on any control in selection mode displays some info about the control in a seperate window.
-You can also easily jump into the debugger from this window into a context where you can examine the selection further.
+You can jump to the debugger from this window into a context where you can examine the selection further.
+You can also `Ctrl + Click` on a control to jump to the debugger immediately.
 
 ## How to use?
 

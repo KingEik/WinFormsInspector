@@ -1,4 +1,4 @@
-﻿namespace King_Eik.WinFormsInspector;
+﻿namespace King_Eik.WinFormsInspector.Forms;
 
 partial class BoundingBoxOverlay
 {

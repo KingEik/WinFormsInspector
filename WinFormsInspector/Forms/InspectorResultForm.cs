@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using King_Eik.WinFormsInspector.MessageFilter;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace King_Eik.WinFormsInspector;
+namespace King_Eik.WinFormsInspector.Forms;
 
 internal sealed partial class InspectorResultForm : Form
 {
@@ -26,7 +28,7 @@ internal sealed partial class InspectorResultForm : Form
         this.InitializeComponent();
     }
 
-    public void SetInspectionResult(InspectionResult? result)
+    public void SetInspectionResult(InspectionResult? result, OperationType operationType)
     {
         this.inspectionResult = result;
 
@@ -45,16 +47,19 @@ internal sealed partial class InspectorResultForm : Form
         bool gotData = this.inspectionResult != null;
         this.cb_resultTree.Enabled = gotData;
         this.btn_inspect.Enabled = gotData;
+
+        if (operationType == OperationType.Break)
+            this.inspectionResult?.InspectInDebugger();
     }
 
     public void Reset()
     {
-        this.SetInspectionResult(null);
+        this.SetInspectionResult(null, OperationType.Hide);
     }
 
-    private static IEnumerable<string> GetAncestorsAsStrings(IReadOnlyList<Control> ancestors)
+    private static IEnumerable<string> GetAncestorsAsStrings(IEnumerable<Control> ancestors)
     {
-        return ancestors.Select(c => $"{c.Name}: {c.GetType().Name}");
+        return ancestors.Select(c => $"{(c.Name == "" ? "[NoName]" : c.Name)}: {c.GetType().Name}");
     }
 
     private void RenderSelection()
@@ -69,8 +74,29 @@ internal sealed partial class InspectorResultForm : Form
 
         this.tb_results.Text =
             $"""
-             {selection.GetType().FullName}
+             Type: {selection.GetType().FullName}
              Name: {selection.Name}
+
+             Bounds: {selection.Bounds}
+
+             Min Size: {selection.MinimumSize}
+             Preferred Size: {selection.PreferredSize}
+             Max Size: {selection.MaximumSize}
+
+             Margin: {selection.Margin}
+             Padding: {selection.Padding}
+
+             Anchor: {selection.Anchor}
+             Dock: {selection.Dock}
+
+             Child count: {selection.Controls.Count}
+             DataBingings count: {selection.DataBindings.Count}
+
+             Text:
+             {selection.Text}
+
+             Control Hierarchy:
+             {string.Join(Environment.NewLine, GetAncestorsAsStrings(this.inspectionResult.OriginalAncestors.TakeWhile(c => c.Parent != selection)))}
              """;
     }
 
